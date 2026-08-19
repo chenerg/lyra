@@ -1,0 +1,11 @@
+{
+  "name": "Lyra 2.0 (CPU dev)",
+  "install": "bash .cursor/install.sh",
+  "terminals": [
+    {
+      "name": "lyra2-gui-server (dummy)",
+      "command": "source \"$HOME/miniforge3/etc/profile.d/conda.sh\" && conda activate lyra2 && cd Lyra-2 && export LYRA_GUI_DUMMY=1 && export PYTHONPATH=\"$PWD:$PWD/gui/api\" && python -m uvicorn server:app --app-dir gui/api --host 127.0.0.1 --port 8000"
+    }
+  ],
+  "ports": [8000]
+}
